@@ -1,12 +1,14 @@
 {
   "id": "ranobe-me",
   "name": "Ranobe.me",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "sdkVersion": "^1.0.0",
   "kind": "declarative",
   "language": "ru",
   "baseUrl": "https://ranobe.me",
-  "allowedHosts": ["ranobe.me"],
+  "allowedHosts": [
+    "ranobe.me"
+  ],
   "encoding": "utf-8",
   "headers": {
     "User-Agent": "KamiloreSource/1.0"
@@ -32,9 +34,18 @@
       "id": "sort",
       "label": "Сортировка",
       "options": [
-        { "label": "По умолчанию", "value": "" },
-        { "label": "По названию", "value": "title" },
-        { "label": "По дате", "value": "date" }
+        {
+          "label": "По умолчанию",
+          "value": ""
+        },
+        {
+          "label": "По названию",
+          "value": "title"
+        },
+        {
+          "label": "По дате",
+          "value": "date"
+        }
       ],
       "defaultValue": ""
     }
@@ -66,18 +77,22 @@
       "author": ".FicHeadRight .tr:has(.title:contains(\"Автор\")) .content",
       "cover": ".FicCover img@src",
       "description": ".summary_text_fic3",
-      "status": null,
+      "status": ".FicHeadRight .tr:has(.title:contains(\"Статус\")) .content span b",
+      "updatedAt": ".FicHeadRight .uptodate@data-time",
       "genres": ".FicHeadRight .tr:has(.title:contains(\"Жанры\")) .content a",
       "chapterList": "ul.FicContents > li",
       "chapterLink": ".FicContentsChapterName a@href",
       "chapterTitle": ".FicContentsChapterName a",
-      "chapterDate": null,
+      "chapterDate": ".small_light.right",
       "chapterOrder": "asc"
     },
     "chapter": {
       "title": ".ReadContent h1",
       "content": "div.chapter",
-      "remove": [".read_nav_button", ".bottom-banner"]
+      "remove": [
+        ".read_nav_button",
+        ".bottom-banner"
+      ]
     }
   }
 }
