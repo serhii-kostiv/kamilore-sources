@@ -1,7 +1,7 @@
 {
   "id": "ranobe-me",
   "name": "Ranobe.me",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "sdkVersion": "^1.0.0",
   "kind": "declarative",
   "language": "ru",
@@ -35,19 +35,195 @@
       "label": "Сортировка",
       "options": [
         {
-          "label": "По умолчанию",
+          "label": "По обновлению",
           "value": ""
+        },
+        {
+          "label": "По просмотрам",
+          "value": "stat"
+        },
+        {
+          "label": "По читателям",
+          "value": "readers"
+        },
+        {
+          "label": "По рекомендациям",
+          "value": "recommend"
+        },
+        {
+          "label": "По размеру",
+          "value": "size"
         },
         {
           "label": "По названию",
           "value": "title"
-        },
-        {
-          "label": "По дате",
-          "value": "date"
         }
       ],
       "defaultValue": ""
+    },
+    {
+      "type": "Switch",
+      "id": "completed",
+      "label": "Завершенные",
+      "trueValue": "completed",
+      "falseValue": "",
+      "defaultValue": false
+    },
+    {
+      "type": "ExcludableCheckbox",
+      "id": "genres",
+      "label": "Жанры",
+      "clientMatch": "genres",
+      "options": [
+        {
+          "label": "16+",
+          "value": "16+"
+        },
+        {
+          "label": "18+",
+          "value": "18+"
+        },
+        {
+          "label": "Боевые искусства",
+          "value": "Боевые искусства"
+        },
+        {
+          "label": "В прошлом",
+          "value": "В прошлом"
+        },
+        {
+          "label": "Гарем",
+          "value": "Гарем"
+        },
+        {
+          "label": "Дзёсэй",
+          "value": "Дзёсэй"
+        },
+        {
+          "label": "Драма",
+          "value": "Драма"
+        },
+        {
+          "label": "Игра",
+          "value": "Игра"
+        },
+        {
+          "label": "Мехи",
+          "value": "Мехи"
+        },
+        {
+          "label": "Мистика",
+          "value": "Мистика"
+        },
+        {
+          "label": "Научная фантастика",
+          "value": "Научная фантастика"
+        },
+        {
+          "label": "Переодевания",
+          "value": "Переодевания"
+        },
+        {
+          "label": "Повседневность",
+          "value": "Повседневность"
+        },
+        {
+          "label": "Постапокалипсис",
+          "value": "Постапокалипсис"
+        },
+        {
+          "label": "Приключения",
+          "value": "Приключения"
+        },
+        {
+          "label": "Психология",
+          "value": "Психология"
+        },
+        {
+          "label": "Романтика",
+          "value": "Романтика"
+        },
+        {
+          "label": "Сверхспособности",
+          "value": "Сверхспособности"
+        },
+        {
+          "label": "Сёдзё",
+          "value": "Сёдзё"
+        },
+        {
+          "label": "Сёдзё Ай",
+          "value": "Сёдзё Ай"
+        },
+        {
+          "label": "Сёнэн",
+          "value": "Сёнэн"
+        },
+        {
+          "label": "Спорт",
+          "value": "Спорт"
+        },
+        {
+          "label": "Сэйнэн",
+          "value": "Сэйнэн"
+        },
+        {
+          "label": "Сюаньхуа",
+          "value": "Сюаньхуа"
+        },
+        {
+          "label": "Сянься",
+          "value": "Сянься"
+        },
+        {
+          "label": "Трагедия",
+          "value": "Трагедия"
+        },
+        {
+          "label": "Ужасы",
+          "value": "Ужасы"
+        },
+        {
+          "label": "Уся",
+          "value": "Уся"
+        },
+        {
+          "label": "Фэнтези",
+          "value": "Фэнтези"
+        },
+        {
+          "label": "Шенён",
+          "value": "Шенён"
+        },
+        {
+          "label": "Школьные будни",
+          "value": "Школьные будни"
+        },
+        {
+          "label": "Экшн",
+          "value": "Экшн"
+        },
+        {
+          "label": "Этти",
+          "value": "Этти"
+        },
+        {
+          "label": "Юмор",
+          "value": "Юмор"
+        },
+        {
+          "label": "Юри",
+          "value": "Юри"
+        },
+        {
+          "label": "Яой",
+          "value": "Яой"
+        }
+      ],
+      "defaultValue": {
+        "include": [],
+        "exclude": []
+      }
     }
   ],
   "selectors": {
@@ -59,18 +235,20 @@
       "cover": ".FicTable_Cover img@src"
     },
     "browse": {
-      "url": "/catalog?page={page}&sort={sort}",
+      "url": "/catalog/{completed}?page={page}&sort={sort}",
       "item": ".FicTable",
       "title": ".FicTable_Title > a",
       "link": ".FicTable_Title > a@href",
-      "cover": ".FicTable_Cover img@src"
+      "cover": ".FicTable_Cover img@src",
+      "genres": ".FicTable_Genres a"
     },
     "latestUpdates": {
-      "url": "/catalog?sort=date&page={page}",
+      "url": "/catalog/{completed}?sort=date&page={page}",
       "item": ".FicTable",
       "title": ".FicTable_Title > a",
       "link": ".FicTable_Title > a@href",
-      "cover": ".FicTable_Cover img@src"
+      "cover": ".FicTable_Cover img@src",
+      "genres": ".FicTable_Genres a"
     },
     "details": {
       "title": "h1",
