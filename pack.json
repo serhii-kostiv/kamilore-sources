@@ -1,7 +1,7 @@
 {
   "id": "ranobe-me",
   "name": "Ranobe.me",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "sdkVersion": "^1.0.0",
   "kind": "declarative",
   "language": "ru",
@@ -60,14 +60,6 @@
         }
       ],
       "defaultValue": ""
-    },
-    {
-      "type": "Switch",
-      "id": "completed",
-      "label": "Завершенные",
-      "trueValue": "completed",
-      "falseValue": "",
-      "defaultValue": false
     },
     {
       "type": "ExcludableCheckbox",
@@ -235,7 +227,7 @@
       "cover": ".FicTable_Cover img@src"
     },
     "browse": {
-      "url": "/catalog/{completed}?page={page}&sort={sort}",
+      "url": "/catalog?page={page}&sort={sort}",
       "item": ".FicTable",
       "title": ".FicTable_Title > a",
       "link": ".FicTable_Title > a@href",
@@ -243,7 +235,7 @@
       "genres": ".FicTable_Genres a"
     },
     "latestUpdates": {
-      "url": "/catalog/{completed}?sort=date&page={page}",
+      "url": "/catalog?sort=date&page={page}",
       "item": ".FicTable",
       "title": ".FicTable_Title > a",
       "link": ".FicTable_Title > a@href",
@@ -272,5 +264,135 @@
         ".bottom-banner"
       ]
     }
-  }
+  },
+  "sections": [
+    {
+      "type": "list",
+      "id": "all",
+      "label": "Все ранобэ",
+      "url": "/catalog?page={page}&sort={sort}",
+      "filterIds": [
+        "sort",
+        "genres"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "completed",
+      "label": "Законченные",
+      "url": "/catalog/completed?page={page}&sort={sort}",
+      "filterIds": [
+        "sort",
+        "genres"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "news",
+      "label": "Новые главы",
+      "url": "/news",
+      "filterIds": [],
+      "item": ".news_item",
+      "title": ".FicTable_Title a",
+      "link": ".FicTable_Title a@href",
+      "cover": ".news_cover img@src"
+    },
+    {
+      "type": "list",
+      "id": "top",
+      "label": "Топ ранобэ",
+      "filterIds": [],
+      "variants": [
+        {
+          "id": "week",
+          "label": "За 7 дней",
+          "url": "/stat?page={page}"
+        },
+        {
+          "id": "all",
+          "label": "За всё время",
+          "url": "/stat?action=stat_all&page={page}"
+        },
+        {
+          "id": "today",
+          "label": "За сегодня",
+          "url": "/stat?action=stat_today&page={page}"
+        },
+        {
+          "id": "yesterday",
+          "label": "За вчера",
+          "url": "/stat?action=stat_yesterday&page={page}"
+        }
+      ],
+      "item": ".StatFics",
+      "title": "a",
+      "link": "a@href",
+      "cover": null
+    },
+    {
+      "type": "taxonomy",
+      "id": "genres",
+      "label": "Жанры",
+      "indexUrl": "/catalog/genre",
+      "item": ".ContentTable > a",
+      "termLabel": ".",
+      "link": "@href",
+      "termId": "^/catalog/genre/([0-9]+)/?$",
+      "novels": {
+        "url": "/catalog/genre/{term}?page={page}&sort={sort}",
+        "item": ".FicTable",
+        "title": ".FicTable_Title > a",
+        "link": ".FicTable_Title > a@href",
+        "cover": ".FicTable_Cover img@src",
+        "genres": ".FicTable_Genres a"
+      }
+    },
+    {
+      "type": "taxonomy",
+      "id": "tags",
+      "label": "Тэги",
+      "indexUrl": "/catalog/tag",
+      "item": ".ContentTable li a",
+      "termLabel": ".",
+      "link": "@href",
+      "termId": "^/catalog/tag/([0-9]+)/?$",
+      "novels": {
+        "url": "/catalog/tag/{term}?page={page}&sort={sort}",
+        "item": ".FicTable",
+        "title": ".FicTable_Title > a",
+        "link": ".FicTable_Title > a@href",
+        "cover": ".FicTable_Cover img@src",
+        "genres": ".FicTable_Genres a"
+      }
+    },
+    {
+      "type": "taxonomy",
+      "id": "languages",
+      "label": "Языки",
+      "indexUrl": "/catalog/language",
+      "item": ".ContentTable li a",
+      "termLabel": ".",
+      "link": "@href",
+      "termId": "^/catalog/language/([0-9]+)/?$",
+      "novels": {
+        "url": "/catalog/language/{term}?page={page}&sort={sort}",
+        "item": ".FicTable",
+        "title": ".FicTable_Title > a",
+        "link": ".FicTable_Title > a@href",
+        "cover": ".FicTable_Cover img@src",
+        "genres": ".FicTable_Genres a"
+      }
+    },
+    {
+      "type": "list",
+      "id": "recommendations",
+      "label": "Рекомендации",
+      "url": "/recommends",
+      "filterIds": [],
+      "item": "table.Recommend",
+      "title": ".RecommendFic a",
+      "link": ".RecommendFic a@href",
+      "cover": null
+    }
+  ]
 }
