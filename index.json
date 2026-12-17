@@ -3,11 +3,19 @@
   "sdkVersion": "^1.0.0",
   "plugins": [
     {
+      "id": "baka-in-ua",
+      "name": "Бака (Baka.in.ua)",
+      "version": "1.0.0",
+      "language": "uk",
+      "packUrl": "https://raw.githubusercontent.com/serhii-kostiv/kamilore-sources/main/packs/baka-in-ua.json",
+      "iconUrl": null
+    },
+    {
       "id": "ranobe-me",
       "name": "Ranobe.me",
       "version": "1.6.0",
       "language": "ru",
-      "packUrl": "https://raw.githubusercontent.com/serhii-kostiv/kamilore-sources/main/pack.json",
+      "packUrl": "https://raw.githubusercontent.com/serhii-kostiv/kamilore-sources/main/packs/ranobe-me.json",
       "iconUrl": null
     }
   ]

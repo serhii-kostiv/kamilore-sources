@@ -1,0 +1,144 @@
+{
+  "id": "baka-in-ua",
+  "name": "Бака (Baka.in.ua)",
+  "version": "1.0.0",
+  "sdkVersion": "^1.0.0",
+  "kind": "declarative",
+  "language": "uk",
+  "baseUrl": "https://baka.in.ua",
+  "allowedHosts": [
+    "baka.in.ua"
+  ],
+  "encoding": "utf-8",
+  "headers": {
+    "User-Agent": "KamiloreSource/1.0"
+  },
+  "capabilities": {
+    "search": true,
+    "browse": true,
+    "latestUpdates": true
+  },
+  "trustLevel": "community",
+  "template": null,
+  "urls": {
+    "novel": "/fictions/{id}",
+    "chapter": "/chapters/{chapterId}"
+  },
+  "ids": {
+    "novel": "^/fictions/([a-z0-9-]+)/?$",
+    "chapter": "^/chapters/([a-z0-9-]+)/?$"
+  },
+  "selectors": {
+    "search": {
+      "url": "/api/v1/fictions",
+      "json": {
+        "itemsPath": ".",
+        "title": "title",
+        "link": "slug",
+        "idIsDirect": true,
+        "cover": "cover_url",
+        "searchFields": [
+          "title",
+          "english_title",
+          "alternative_title"
+        ],
+        "pageSize": 24
+      }
+    },
+    "browse": {
+      "url": "/api/v1/fictions",
+      "json": {
+        "itemsPath": ".",
+        "title": "title",
+        "link": "slug",
+        "idIsDirect": true,
+        "cover": "cover_url",
+        "pageSize": 24
+      }
+    },
+    "latestUpdates": {
+      "url": "/fictions/calendar",
+      "item": ".event-card",
+      "title": "a.home-card-title",
+      "link": "a.home-card-title@href",
+      "cover": "img@src"
+    },
+    "details": {
+      "title": "h1",
+      "author": "a[rel=\"author\"]",
+      "cover": "main picture img@src",
+      "description": "div.whitespace-pre-line.max-w-prose",
+      "status": "main span.uppercase.text-fg-brand",
+      "genres": "main a.inline-flex[href^=\"/fictions/genres/\"]",
+      "chapterList": "ul > li",
+      "chapterLink": "a[href^=\"/chapters/\"]@href",
+      "chapterTitle": "a[href^=\"/chapters/\"] span.hidden",
+      "chapterDate": "p",
+      "chapterOrder": "desc",
+      "chapterPagination": {
+        "mode": "sections",
+        "sectionUrls": [
+          "[data-chapter-group-pager-url-value]@data-chapter-group-pager-url-value",
+          "[data-chapter-section-url]@data-chapter-section-url"
+        ],
+        "appendQuery": {
+          "start": "0",
+          "limit": "500"
+        }
+      }
+    },
+    "chapter": {
+      "title": "h1",
+      "content": "#user-content",
+      "remove": [
+        ".chapter-thanks-bar",
+        "script",
+        "style"
+      ]
+    }
+  },
+  "sections": [
+    {
+      "type": "list",
+      "id": "all",
+      "label": "Усі твори",
+      "url": "/api/v1/fictions",
+      "json": {
+        "itemsPath": ".",
+        "title": "title",
+        "link": "slug",
+        "idIsDirect": true,
+        "cover": "cover_url",
+        "pageSize": 24
+      }
+    },
+    {
+      "type": "list",
+      "id": "latest",
+      "label": "Останні оновлення",
+      "url": "/fictions/calendar",
+      "item": ".event-card",
+      "title": "a.home-card-title",
+      "link": "a.home-card-title@href",
+      "cover": "img@src"
+    },
+    {
+      "type": "taxonomy",
+      "id": "genres",
+      "label": "Жанри",
+      "indexUrl": "/fictions",
+      "item": "a[data-controller=\"genre-cover-stack\"]",
+      "termLabel": "p.font-semibold",
+      "link": "@href",
+      "count": "p.tabular-nums",
+      "termId": "^/fictions/genres/([a-z0-9-]+)/?$",
+      "novels": {
+        "url": "/fictions/genres/{term}?page={page}",
+        "item": ".catalog-list-body-content article",
+        "title": "a.home-card-title",
+        "link": "a.home-card-title@href",
+        "cover": "img@src"
+      }
+    }
+  ]
+}
