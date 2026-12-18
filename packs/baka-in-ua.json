@@ -1,7 +1,7 @@
 {
   "id": "baka-in-ua",
   "name": "Бака (Baka.in.ua)",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "sdkVersion": "^1.0.0",
   "kind": "declarative",
   "language": "uk",
@@ -28,6 +28,212 @@
     "novel": "^/fictions/([a-z0-9-]+)/?$",
     "chapter": "^/chapters/([a-z0-9-]+)/?$"
   },
+  "filters": [
+    {
+      "type": "Picker",
+      "id": "sort",
+      "label": "Сортування",
+      "options": [
+        {
+          "label": "За оновленнями",
+          "value": ""
+        },
+        {
+          "label": "За популярністю",
+          "value": "popular_desc"
+        },
+        {
+          "label": "За рейтингом",
+          "value": "rating_desc"
+        },
+        {
+          "label": "За алфавітом (А–Я)",
+          "value": "title_asc"
+        },
+        {
+          "label": "За алфавітом (Я–А)",
+          "value": "title_desc"
+        },
+        {
+          "label": "Старі оновлення",
+          "value": "updated_asc"
+        }
+      ],
+      "defaultValue": ""
+    },
+    {
+      "type": "Picker",
+      "id": "genre",
+      "label": "Жанр",
+      "options": [
+        {
+          "label": "Усі",
+          "value": ""
+        },
+        {
+          "label": "Фентезі",
+          "value": "4"
+        },
+        {
+          "label": "Романтика",
+          "value": "1"
+        },
+        {
+          "label": "Пригоди",
+          "value": "7"
+        },
+        {
+          "label": "BL",
+          "value": "19"
+        },
+        {
+          "label": "Комедія",
+          "value": "11"
+        },
+        {
+          "label": "Драма",
+          "value": "12"
+        },
+        {
+          "label": "Бойовик",
+          "value": "2"
+        },
+        {
+          "label": "Фантастика",
+          "value": "8"
+        },
+        {
+          "label": "Ісекай",
+          "value": "13"
+        },
+        {
+          "label": "Повсякденність",
+          "value": "17"
+        },
+        {
+          "label": "ЛГБТ",
+          "value": "3"
+        },
+        {
+          "label": "Містика",
+          "value": "18"
+        },
+        {
+          "label": "Школа",
+          "value": "6"
+        },
+        {
+          "label": "Гарем",
+          "value": "5"
+        },
+        {
+          "label": "Психологія",
+          "value": "28"
+        },
+        {
+          "label": "Трагедія",
+          "value": "24"
+        },
+        {
+          "label": "Трилер",
+          "value": "21"
+        },
+        {
+          "label": "Детектив",
+          "value": "22"
+        },
+        {
+          "label": "Жахи",
+          "value": "10"
+        },
+        {
+          "label": "Історичне",
+          "value": "15"
+        },
+        {
+          "label": "Сюаньхвань",
+          "value": "27"
+        },
+        {
+          "label": "Сянься",
+          "value": "26"
+        },
+        {
+          "label": "Вуся",
+          "value": "16"
+        },
+        {
+          "label": "GL",
+          "value": "20"
+        },
+        {
+          "label": "Омегаверс",
+          "value": "30"
+        },
+        {
+          "label": "Спорт",
+          "value": "9"
+        },
+        {
+          "label": "Авторське",
+          "value": "32"
+        },
+        {
+          "label": "Фанфік",
+          "value": "23"
+        }
+      ],
+      "defaultValue": ""
+    },
+    {
+      "type": "Switch",
+      "id": "finished",
+      "label": "Лише завершені",
+      "trueValue": "1",
+      "falseValue": "",
+      "defaultValue": false
+    },
+    {
+      "type": "Switch",
+      "id": "only_new",
+      "label": "Новинки",
+      "trueValue": "1",
+      "falseValue": "",
+      "defaultValue": false
+    },
+    {
+      "type": "Switch",
+      "id": "top_rated",
+      "label": "Топове",
+      "trueValue": "1",
+      "falseValue": "",
+      "defaultValue": false
+    },
+    {
+      "type": "Switch",
+      "id": "longreads",
+      "label": "Довгочити",
+      "trueValue": "1",
+      "falseValue": "",
+      "defaultValue": false
+    },
+    {
+      "type": "Switch",
+      "id": "evening",
+      "label": "На вечір",
+      "trueValue": "1",
+      "falseValue": "",
+      "defaultValue": false
+    },
+    {
+      "type": "Switch",
+      "id": "licensed",
+      "label": "Ліцензовані",
+      "trueValue": "1",
+      "falseValue": "",
+      "defaultValue": false
+    }
+  ],
   "selectors": {
     "search": {
       "url": "/api/v1/fictions",
@@ -46,14 +252,20 @@
       }
     },
     "browse": {
-      "url": "/api/v1/fictions",
-      "json": {
-        "itemsPath": ".",
-        "title": "title",
-        "link": "slug",
-        "idIsDirect": true,
-        "cover": "cover_url",
-        "pageSize": 24
+      "url": "/fictions/alphabetical?page={page}",
+      "item": ".catalog-list-body-content article",
+      "title": "a.home-card-title",
+      "link": "a.home-card-title@href",
+      "cover": "img@src",
+      "query": {
+        "sort": "sort",
+        "genre": "genre",
+        "finished": "finished",
+        "only_new": "only_new",
+        "top_rated": "top_rated",
+        "longreads": "longreads",
+        "evening": "evening",
+        "licensed": "licensed"
       }
     },
     "latestUpdates": {
@@ -102,21 +314,79 @@
       "type": "list",
       "id": "all",
       "label": "Усі твори",
-      "url": "/api/v1/fictions",
-      "json": {
-        "itemsPath": ".",
-        "title": "title",
-        "link": "slug",
-        "idIsDirect": true,
-        "cover": "cover_url",
-        "pageSize": 24
-      }
+      "url": "/fictions/alphabetical?page={page}",
+      "filterIds": [
+        "sort",
+        "genre",
+        "finished",
+        "only_new",
+        "top_rated",
+        "longreads",
+        "evening",
+        "licensed"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "finished",
+      "label": "Завершені",
+      "url": "/fictions/alphabetical?finished=1&page={page}",
+      "filterIds": [
+        "sort",
+        "genre"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "new",
+      "label": "Новинки",
+      "url": "/fictions/alphabetical?only_new=1&page={page}",
+      "filterIds": [
+        "sort",
+        "genre"
+      ]
+    },
+    {
+      "type": "list",
+      "id": "collections",
+      "label": "Добірки",
+      "filterIds": [
+        "genre"
+      ],
+      "variants": [
+        {
+          "id": "top_rated",
+          "label": "Топове",
+          "url": "/fictions/alphabetical?top_rated=1&page={page}"
+        },
+        {
+          "id": "popular",
+          "label": "Популярні",
+          "url": "/fictions/alphabetical?sort=popular_desc&page={page}"
+        },
+        {
+          "id": "rating",
+          "label": "За рейтингом",
+          "url": "/fictions/alphabetical?sort=rating_desc&page={page}"
+        },
+        {
+          "id": "longreads",
+          "label": "Довгочити",
+          "url": "/fictions/alphabetical?longreads=1&page={page}"
+        },
+        {
+          "id": "evening",
+          "label": "На вечір",
+          "url": "/fictions/alphabetical?evening=1&page={page}"
+        }
+      ]
     },
     {
       "type": "list",
       "id": "latest",
       "label": "Останні оновлення",
       "url": "/fictions/calendar",
+      "filterIds": [],
       "item": ".event-card",
       "title": "a.home-card-title",
       "link": "a.home-card-title@href",
